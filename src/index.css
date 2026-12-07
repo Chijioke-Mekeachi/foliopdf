@@ -1,0 +1,126 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    height: 100dvh;
+    font-family: var(--font-sans);
+    overscroll-behavior-y: contain;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Mobile safe-area inset helpers */
+.pt-mobile-safe {
+  padding-top: max(10px, env(safe-area-inset-top));
+}
+
+@media (min-width: 768px) {
+  .pt-mobile-safe {
+    padding-top: 0px;
+  }
+}
+
+.pb-mobile-safe {
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom subtle scrollbars for desktop studio workspace */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.55);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.75);
+}
+
+/* PDF text layer selection styling */
+.pdf-text-overlay span {
+  transition: background-color 120ms ease;
+}
+
+/* Loading screen scan & sheet animations */
+@keyframes foliopdf-scan {
+  0% {
+    transform: translateY(-12%);
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(112%);
+    opacity: 0.25;
+  }
+}
+
+@keyframes foliopdf-sheet-pulse {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-scan-beam {
+  animation: foliopdf-scan 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.animate-sheet-float {
+  animation: foliopdf-sheet-pulse 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scan-beam,
+  .animate-sheet-float {
+    animation: none;
+  }
+}

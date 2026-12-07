@@ -1,0 +1,8 @@
+{
+  "name": "FolioPDF Studio",
+  "description": "Professional browser-based PDF editor for viewing, annotating, editing text and images, running OCR, managing pages, and exporting print-ready PDFs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
